@@ -53,6 +53,23 @@
        SCREEN 1: LOGIN / CANDIDATE GATEWAY (AUTHENTIC SSC CBT LOGIN)
        ====================================================================== -->
   <section id="login-screen" class="screen-container login-screen active">
+    <!-- Quick Portal Gateway Navigation -->
+    <div class="login-portal-strip mb-3 d-flex justify-content-between align-items-center w-100" style="max-width: 920px;">
+      <div class="d-flex gap-2">
+        <a href="admission.html" class="btn btn-warning btn-sm fw-bold shadow-sm">
+          📝 Online Admission Form
+        </a>
+        <a href="admission.html?roll=2201048291" class="btn btn-outline-light btn-sm">
+          🖨️ Download Admit Card
+        </a>
+      </div>
+      <div>
+        <a href="admin.html" class="btn btn-outline-warning btn-sm fw-semibold">
+          ⚙️ Admin Control Panel
+        </a>
+      </div>
+    </div>
+
     <div class="login-card-wrapper">
       <header class="login-header-banner">
         <div class="ssc-brand">
@@ -103,6 +120,11 @@
           </div>
 
           <form id="cbt-login-form" onsubmit="event.preventDefault(); goToInstructions();">
+            <div class="form-group">
+              <label for="cand-name-input">Candidate Name / अभ्यर्थी का नाम</label>
+              <input type="text" id="cand-name-input" class="form-input text-uppercase fw-bold" value="ANURAG SHARMA" readonly>
+            </div>
+
             <div class="form-group">
               <label for="cand-roll">Roll Number / Registration No.</label>
               <input type="text" id="cand-roll" class="form-input" value="2201048291" required readonly>
@@ -568,6 +590,10 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           Print Scorecard
         </button>
+        <a href="admin.html" class="btn-ctrl" style="text-decoration:none; color:inherit;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Admin Panel
+        </a>
         <button class="btn-ctrl active-ctrl" onclick="restartTest()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
           Re-Attempt Test
@@ -584,8 +610,8 @@
             <p style="font-size:12.5px; color:#64748b;">Combined Graduate Level Examination 2026 · Tier-I (Eduquity CBT)</p>
           </div>
           <div style="text-align:right; font-size:12px; color:#334155;">
-            <div><strong>Candidate:</strong> ANURAG SHARMA</div>
-            <div><strong>Roll No:</strong> 2201048291</div>
+            <div><strong>Candidate:</strong> <span id="res-cand-name">ANURAG SHARMA</span></div>
+            <div><strong>Roll No:</strong> <span id="res-cand-roll">2201048291</span></div>
           </div>
         </div>
 

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC Online Admission & Examination Registration Portal</title>
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- SSC Admission & Admit Card Custom CSS -->
+  <link rel="stylesheet" href="css/admission.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23133b68%22/><text y=%2260%22 font-size=%2240%22 font-weight=%22bold%22 text-anchor=%22middle%22 x=%2250%22 fill=%22%23ffffff%22>SSC</text></svg>">
+</head>
+<body>
+
+  <!-- 1. Government Official Top Strip -->
+  <div class="gov-top-strip d-flex justify-content-between align-items-center">
+    <div>
+      <span>भारत सरकार | Government of India</span> &bull; 
+      <span>कार्मिक, लोक शिकायत तथा पेंशन मंत्रालय</span>
+    </div>
+    <div class="d-flex gap-3">
+      <a href="index.html" class="text-white text-decoration-none small">CBT Simulator</a>
+      <a href="admin.html" class="text-warning text-decoration-none small fw-bold">Admin Portal</a>
+    </div>
+  </div>
+
+  <!-- 2. Main Institutional Header -->
+  <header class="ssc-main-header">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-emblem-wrap">
+          <!-- Official SSC Lion Capital Emblem SVG -->
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#143b68" stroke="#f59e0b" stroke-width="3"/>
+            <path d="M50 15 L58 35 L80 38 L63 52 L68 74 L50 62 L32 74 L37 52 L20 38 L42 35 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="14" fill="#ffffff"/>
+            <circle cx="50" cy="50" r="6" fill="#143b68"/>
+            <text x="50" y="88" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">SSC · CBT</text>
+          </svg>
+        </div>
+        <div class="header-title-box">
+          <h1>कर्मचारी चयन आयोग | STAFF SELECTION COMMISSION</h1>
+          <h2>Online Candidate Admission & Computer-Based Examination (CBT) Gateway</h2>
+        </div>
+      </div>
+      <div class="d-none d-md-block text-end">
+        <span class="badge bg-warning text-dark px-3 py-2 fw-bold">Portal: ssconline.free.je</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Portal Navigation Bar -->
+  <nav class="portal-navbar d-flex align-items-center justify-content-between">
+    <div class="d-flex">
+      <a href="admission.html" class="portal-nav-link active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        New Admission Form
+      </a>
+      <a href="javascript:void(0)" onclick="searchAndShowAdmitCard('2201048291', '10002498211')" class="portal-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Print Admit Card
+      </a>
+      <a href="index.html" class="portal-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        CBT Online Test Simulator
+      </a>
+      <a href="admin.html" class="portal-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Admin Control Panel
+      </a>
+    </div>
+    <div class="d-none d-lg-block">
+      <span class="badge bg-light text-secondary border">Helpline: 011-24361359</span>
+    </div>
+  </nav>
+
+  <!-- 4. Notice Ticker -->
+  <div class="notice-ticker-bar">
+    <span class="ticker-tag">Active</span>
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      📢 <strong>Notice:</strong> Online Applications & Admissions are actively open for SSC Combined Graduate Level (CGL Tier-I), CHSL, and MTS Examinations 2026. After registration, candidates can immediately download e-Admission Certificate (Admit Card) and proceed to the CBT Examination Simulator.
+    </marquee>
+  </div>
+
+  <!-- 5. Main Content Area -->
+  <main class="container py-4">
+
+    <!-- ======================================================================
+         WRAPPER 1: ONLINE ADMISSION APPLICATION FORM
+         ====================================================================== -->
+    <div id="admission-form-wrapper">
+      <div class="admission-card">
+        <div class="p-4">
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <div>
+              <h3 class="fs-5 fw-bold text-navy mb-1">CANDIDATE ADMISSION & EXAMINATION ENROLLMENT FORM</h3>
+              <p class="text-muted small mb-0">कर्मचारी चयन आयोग - कंप्यूटर आधारित परीक्षा (CBT) हेतु नया ऑनलाइन प्रवेश प्रपत्र</p>
+            </div>
+            <div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-semibold">
+                ● Session 2026-27 Active
+              </span>
+            </div>
+          </div>
+
+          <form id="ssc-admission-form" onsubmit="submitAdmissionForm(event)">
+            
+            <!-- SECTION 1: EXAMINATION & POST DETAILS -->
+            <div class="form-section-header">
+              <span>Part-1: Examination & Center Selection / परीक्षा एवं केंद्र विवरण</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-7">
+                <label for="exam_code" class="form-label">Applying For Examination / परीक्षा का नाम <span class="req">*</span></label>
+                <select id="exam_code" class="form-select" required onchange="handleExamChange(this.value)">
+                  <!-- Loaded dynamically by JS -->
+                  <option value="" disabled selected>Loading Active Examinations...</option>
+                </select>
+                <div id="selected-exam-info" class="mt-2" style="display:none;"></div>
+              </div>
+
+              <div class="col-md-5">
+                <label for="exam_center" class="form-label">Preferred Examination City / Center <span class="req">*</span></label>
+                <select id="exam_center" class="form-select" required>
+                  <option value="" disabled selected>-- Select Exam Center --</option>
+                  <option value="iON Digital Zone iDZ 1, Sector 62, Noida, Delhi-NCR - 201309">Delhi-NCR (Noida / New Delhi)</option>
+                  <option value="iON Digital Zone iDZ, Naini, Prayagraj (Allahabad), UP - 211008">Prayagraj (Allahabad)</option>
+                  <option value="TCS Gitanjali Tech Park, Sector V, Kolkata, WB - 700091">Kolkata</option>
+                  <option value="iON Digital Zone iDZ, Patliputra, Patna, Bihar - 800013">Patna</option>
+                  <option value="iON Digital Zone iDZ, Chinhat, Lucknow, UP - 226028">Lucknow</option>
+                  <option value="iON Digital Zone iDZ, Sitapura Industrial Area, Jaipur - 302022">Jaipur</option>
+                  <option value="iON Digital Zone iDZ, Powai, Mumbai, Maharashtra - 400076">Mumbai</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- SECTION 2: CANDIDATE PERSONAL DETAILS -->
+            <div class="form-section-header">
+              <span>Part-2: Candidate Personal Information / अभ्यर्थी का व्यक्तिगत विवरण</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label for="full_name" class="form-label">Candidate Full Name (in CAPITAL) <span class="req">*</span></label>
+                <input type="text" id="full_name" class="form-control text-uppercase" placeholder="e.g. ANURAG SHARMA" required value="ANURAG SHARMA">
+                <div class="form-text small">As recorded in Matriculation (10th) Certificate</div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="father_name" class="form-label">Father's Name / पिता का नाम <span class="req">*</span></label>
+                <input type="text" id="father_name" class="form-control text-uppercase" placeholder="e.g. RAMESH SHARMA" required value="RAMESH SHARMA">
+              </div>
+
+              <div class="col-md-4">
+                <label for="mother_name" class="form-label">Mother's Name / माता का नाम</label>
+                <input type="text" id="mother_name" class="form-control text-uppercase" placeholder="e.g. SUNITA SHARMA" value="SUNITA SHARMA">
+              </div>
+
+              <div class="col-md-3">
+                <label for="dob" class="form-label">Date of Birth (DOB) <span class="req">*</span></label>
+                <input type="date" id="dob" class="form-control" required value="2002-08-15">
+                <div class="form-text small">This will be your CBT Password (DDMMYYYY)</div>
+              </div>
+
+              <div class="col-md-3">
+                <label for="gender" class="form-label">Gender / लिंग <span class="req">*</span></label>
+                <select id="gender" class="form-select" required>
+                  <option selected value="Male">Male (पुरुष)</option>
+                  <option value="Female">Female (महिला)</option>
+                  <option value="Transgender">Transgender (तृतीय लिंग)</option>
+                </select>
+              </div>
+
+              <div class="col-md-3">
+                <label for="category" class="form-label">Social Category / श्रेणी <span class="req">*</span></label>
+                <select id="category" class="form-select" required>
+                  <option selected value="UR">UR / General (अनारक्षित)</option>
+                  <option value="OBC">OBC (अन्य पिछड़ा वर्ग)</option>
+                  <option value="EWS">EWS (आर्थिक रूप से कमजोर)</option>
+                  <option value="SC">SC (अनुसूचित जाति)</option>
+                  <option value="ST">ST (अनुसूचित जनजाति)</option>
+                </select>
+              </div>
+
+              <div class="col-md-3">
+                <label for="aadhar_no" class="form-label">Aadhar / Photo ID Card No.</label>
+                <input type="text" id="aadhar_no" class="form-control" placeholder="12-digit Aadhar Number" value="458912345678">
+              </div>
+            </div>
+
+            <!-- SECTION 3: CONTACT INFORMATION -->
+            <div class="form-section-header">
+              <span>Part-3: Contact & Communication Details / संपर्क विवरण</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email ID (Active & Valid) <span class="req">*</span></label>
+                <input type="email" id="email" class="form-control" placeholder="candidate@example.com" required value="anurag.sharma@example.com">
+              </div>
+
+              <div class="col-md-6">
+                <label for="mobile" class="form-label">Mobile Number (10 Digits) <span class="req">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">+91</span>
+                  <input type="tel" id="mobile" class="form-control" pattern="[0-9]{10}" placeholder="9876543210" required value="9876543210">
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 4: PHOTO & SIGNATURE UPLOAD -->
+            <div class="form-section-header">
+              <span>Part-4: Photograph & Signature Upload / फोटो एवं हस्ताक्षर</span>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-md-6 text-center border-end">
+                <label class="form-label d-block text-center mb-2">Candidate Passport Photograph <span class="req">*</span></label>
+                <div class="photo-preview-box">
+                  <img id="photo_preview" src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22 fill=%22%2394a3b8%22><rect width=%22100%22 height=%22120%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2245%22 r=%2225%22 fill=%22%2364748b%22/><path d=%22M10 120 C10 85 30 75 50 75 C70 75 90 85 90 120 Z%22 fill=%22%2364748b%22/></svg>" alt="Candidate Photo">
+                </div>
+                <input type="file" id="photo_upload" class="form-control form-control-sm mx-auto" style="max-width: 250px;" accept="image/*">
+                <div class="form-text small">Accepted format: JPG/PNG, 20 KB to 50 KB</div>
+              </div>
+
+              <div class="col-md-6 text-center">
+                <label class="form-label d-block text-center mb-2">Candidate Running Signature <span class="req">*</span></label>
+                <div class="sign-preview-box">
+                  <img id="sign_preview" src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 70%22 fill=%22none%22><rect width=%22200%22 height=%2270%22 fill=%22%23f8fafc%22/><path d=%22M20 50 Q50 10 80 40 T140 25 T180 50%22 stroke=%22%231e3a8a%22 stroke-width=%223%22 stroke-linecap=%22round%22/></svg>" alt="Candidate Signature">
+                </div>
+                <input type="file" id="sign_upload" class="form-control form-control-sm mx-auto" style="max-width: 250px;" accept="image/*">
+                <div class="form-text small">Clear signature on plain white paper, 10 KB to 20 KB</div>
+              </div>
+            </div>
+
+            <!-- SECTION 5: DECLARATION -->
+            <div class="form-section-header">
+              <span>Part-5: Declaration / घोषणा</span>
+            </div>
+
+            <div class="p-3 bg-light border rounded mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="admission-declare" required checked>
+                <label class="form-check-label small" for="admission-declare">
+                  I hereby declare that all statements made in this application are true, complete and correct to the best of my knowledge and belief. I understand that in the event of any information being found false or incorrect at any stage, my candidature shall be liable to be cancelled and disciplinary action may be initiated under official Staff Selection Commission rules.
+                </label>
+              </div>
+            </div>
+
+            <div class="text-center pt-2">
+              <button type="submit" class="btn btn-primary btn-lg px-5 fw-bold shadow">
+                Submit Admission Form & Generate Admit Card / आवेदन जमा करें
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ======================================================================
+         WRAPPER 2: PRINTABLE SSC e-ADMISSION CERTIFICATE (ADMIT CARD)
+         ====================================================================== -->
+    <div id="admit-card-wrapper" style="display: none;">
+      
+      <!-- Top Action Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+        <div>
+          <button class="btn btn-outline-secondary btn-sm" onclick="showAdmissionFormAgain()">
+            &laquo; Fill Another Admission Form
+          </button>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary btn-sm" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save Admit Card
+          </button>
+          <button class="btn btn-success btn-sm fw-bold px-3 shadow" id="btn-launch-cbt">
+            Proceed to CBT Online Exam Simulator &raquo;
+          </button>
+        </div>
+      </div>
+
+      <!-- Authentic SSC Admit Card Box -->
+      <div class="admit-card-container">
+        
+        <div class="admit-card-header">
+          <div style="width: 70px; height: 70px;">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="48" fill="#143b68" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M50 15 L58 35 L80 38 L63 52 L68 74 L50 62 L32 74 L37 52 L20 38 L42 35 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="14" fill="#ffffff"/>
+              <circle cx="50" cy="50" r="6" fill="#143b68"/>
+              <text x="50" y="88" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">SSC · CBT</text>
+            </svg>
+          </div>
+
+          <div class="admit-card-title">
+            <h3>कर्मचारी चयन आयोग | STAFF SELECTION COMMISSION</h3>
+            <h4>e-ADMISSION CERTIFICATE / ई-प्रवेश प्रमाण-पत्र</h4>
+            <p id="admit-exam-title">COMBINED GRADUATE LEVEL EXAMINATION, 2026 (TIER-I)</p>
+            <div class="admit-barcode" id="admit-barcode-display">*SSC-2201048291*</div>
+          </div>
+
+          <div style="width: 70px; text-align: center;">
+            <div style="border: 1px solid #cbd5e1; padding: 4px; border-radius: 4px; font-size: 10px; background: #f8fafc;">
+              <strong>QR CODE</strong><br>
+              <svg width="55" height="55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidate Details & Photo Grid -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-9">
+            <table class="admit-table">
+              <tr>
+                <th>Roll Number (अनुक्रमांक):</th>
+                <td style="color: #dc2626; font-size: 15px; font-weight: 800;" id="admit-roll">2201048291</td>
+                <th>Registration No (पंजीकरण सं.):</th>
+                <td style="font-weight: 700;" id="admit-reg">10002498211</td>
+              </tr>
+              <tr>
+                <th>Password for CBT Exam:</th>
+                <td style="font-weight: 700; color: #1e3a8a;" id="admit-pwd">15082002</td>
+                <th>Date of Birth (जन्म तिथि):</th>
+                <td id="admit-dob">15/08/2002</td>
+              </tr>
+              <tr>
+                <th>Candidate Name:</th>
+                <td colspan="3" style="font-weight: 700; font-size: 14px;" id="admit-name">ANURAG SHARMA</td>
+              </tr>
+              <tr>
+                <th>Father's Name:</th>
+                <td id="admit-fname">RAMESH SHARMA</td>
+                <th>Mother's Name:</th>
+                <td id="admit-mname">SUNITA SHARMA</td>
+              </tr>
+              <tr>
+                <th>Gender / Category:</th>
+                <td><span id="admit-gender">Male</span> / <span id="admit-cat">UR</span></td>
+                <th>Allocated System Node:</th>
+                <td style="font-weight: 700; color: #0284c7;" id="admit-system-node">C024 (Lab-02)</td>
+              </tr>
+            </table>
+
+            <table class="admit-table">
+              <tr>
+                <th>Examination Shift:</th>
+                <td style="font-weight: 700;" id="admit-shift">Shift-1 (09:00 AM - 10:00 AM)</td>
+                <th>Reporting Time:</th>
+                <td style="font-weight: 700; color: #16a34a;" id="admit-reporting">07:30 AM</td>
+              </tr>
+              <tr>
+                <th>Entry Closing Time:</th>
+                <td style="font-weight: 700; color: #dc2626;" id="admit-gate-close">08:30 AM</td>
+                <th>Examination Mode:</th>
+                <td>Computer Based Test (CBT - Eduquity)</td>
+              </tr>
+              <tr>
+                <th>Examination Venue / Center:</th>
+                <td colspan="3" style="font-weight: 600;" id="admit-center">
+                  iON Digital Zone iDZ 1, Sector 62, Noida, Gautam Buddha Nagar, Uttar Pradesh - 201309
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Photo & Signature Column -->
+          <div class="col-md-3 text-center">
+            <div style="border: 2px solid #cbd5e1; padding: 6px; border-radius: 4px; background: #fff; margin-bottom: 8px;">
+              <img id="admit-photo" src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22 fill=%22%2394a3b8%22><rect width=%22100%22 height=%22120%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2245%22 r=%2225%22 fill=%22%2364748b%22/><path d=%22M10 120 C10 85 30 75 50 75 C70 75 90 85 90 120 Z%22 fill=%22%2364748b%22/></svg>" alt="Candidate Photo" style="width: 110px; height: 135px; object-fit: cover; border: 1px solid #cbd5e1;">
+              <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Candidate Photo</div>
+            </div>
+            <div style="border: 2px solid #cbd5e1; padding: 4px; border-radius: 4px; background: #fff;">
+              <img id="admit-sign" src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 70%22 fill=%22none%22><rect width=%22200%22 height=%2270%22 fill=%22%23f8fafc%22/><path d=%22M20 50 Q50 10 80 40 T140 25 T180 50%22 stroke=%22%231e3a8a%22 stroke-width=%223%22 stroke-linecap=%22round%22/></svg>" alt="Candidate Signature" style="width: 140px; height: 45px; object-fit: contain;">
+              <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Candidate Signature</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions Callout -->
+        <div class="instructions-callout">
+          <strong>Important Instructions for Candidate / अभ्यर्थियों के लिए आवश्यक निर्देश:</strong>
+          <ul class="mb-0 ps-3 mt-1" style="font-size: 11.5px; line-height: 1.5;">
+            <li>No candidate will be allowed entry into the Examination Venue after Entry Closing Time (08:30 AM) under any circumstances.</li>
+            <li>Candidates must bring a printout of this e-Admission Certificate along with 2 recent passport size photographs and an Original Valid Photo ID Card (Aadhar Card / Voter ID / Passport / Driving License).</li>
+            <li>Use the physical mouse to navigate questions on your allocated terminal (<strong><span id="admit-sys-instruction">C024</span></strong>). Physical keyboard is disabled inside the examination kiosk.</li>
+          </ul>
+        </div>
+
+        <div class="text-end mt-3 text-muted small">
+          <em>Staff Selection Commission &bull; Generated via ssconline.free.je</em>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Load Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admission.js"></script>
+</body>
+</html>

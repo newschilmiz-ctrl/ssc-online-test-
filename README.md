@@ -36,30 +36,43 @@ An authentic, pixel-perfect Computer-Based Test (CBT) examination simulator desi
      - Solution filters: All, Correct, Incorrect, Unattempted, Marked for Review.
      - Print / Save Scorecard functionality.
 
-4. **100 Realistic SSC Questions**:
-   - **Part-A: General Intelligence & Reasoning** (25 Questions)
-   - **Part-B: General Awareness** (25 Questions)
-   - **Part-C: Quantitative Aptitude** (25 Questions)
-   - **Part-D: English Comprehension** (25 Questions)
-   - All questions with bilingual (English + Hindi) translations and solutions.
+4. **Candidate Admission & Admit Card Generator (`admission.html`)**:
+   - Official SSC Candidate Enrollment Form (Candidate Name, Parents' Name, DOB, Category, Exam Selection, Center, Photo & Signature upload).
+   - Instant printable **SSC e-Admission Certificate (Admit Card)** with official barcodes, exam shift, venue, allocated system node, and CBT password.
+   - One-click seamless bridge: "Proceed to CBT Online Exam Simulator »" automatically populates candidate credentials into the test interface.
+
+5. **Administrative Control Panel (`admin.html`)**:
+   - Administrative Dashboard with live counts of active tests, candidates, questions, and CBT submissions.
+   - **Add New Test**: Create new CBT mock tests dynamically with custom duration, question counts, marks (+2, -0.5), and shifts.
+   - **Candidate Admission Manager**: Searchable candidate list, Admit Card preview/print, and CSV export.
+   - **CBT Results Viewer**: Candidate scorecards, accuracy rates, and submission logs.
+
+6. **InfinityFree Hosting & MySQL Database (`ssconline.free.je`)**:
+   - `database.sql`: Production MySQL schema for `if0_43815330_ssconline`.
+   - `config.php`: Pre-configured PDO connection to `sql306.infinityfree.com`.
+   - `setup.php`: One-click web installer to create all MySQL tables automatically.
+   - `api/`: REST endpoints (`api/admissions.php`, `api/exams.php`, `api/results.php`) with graceful fallback to `localStorage` for offline environments.
 
 ---
 
-## 🚀 How to Run Locally
+## 🚀 Deployment to InfinityFree (`ssconline.free.je`)
 
-Simply open `index.html` in any modern web browser, or serve it using Python's built-in HTTP server:
-
-```bash
-# Start local server
-python3 -m http.server 8080
-```
-Then visit `http://localhost:8080` in your web browser.
+1. Log in to your **InfinityFree cPanel** control panel.
+2. Open **Online File Manager** and open the `htdocs/` folder.
+3. Upload all files from this repository into `htdocs/`.
+4. Open `http://ssconline.free.je/setup.php` in your browser.
+   - The installer will automatically create all tables in `if0_43815330_ssconline` and insert seed data!
+5. Access your live portal:
+   - **Admission Form**: `http://ssconline.free.je/admission.html`
+   - **Admin Panel**: `http://ssconline.free.je/admin.html`
+   - **CBT Exam Simulator**: `http://ssconline.free.je/index.html`
 
 ---
 
 ## 🛠 Tech Stack
-- **Bootstrap 5.3**: Grid layout, responsive modal dialogs, tables, badges, toasts, and UI components.
-- **Official Eduquity CBT CSS3**: Tailored examination tokens, polygon badges, split-pane viewports, and custom desktop scrollbars.
-- **Vanilla JavaScript (ES6+)**: Robust exam state machine, 60-minute synchronized countdown timer, keyboard security lock, bilingual translation switch, and automatic scoring engine.
-- **Strict Desktop Architecture**: Enforced 1024x768+ resolution environment with resolution warning overlay and mouse-only kiosk restrictions.
+- **Frontend**: HTML5, CSS3, Bootstrap 5.3, Vanilla JavaScript (ES6+)
+- **Backend / API**: PHP 8.x PDO, REST JSON APIs
+- **Database**: MySQL (`sql306.infinityfree.com` / `if0_43815330_ssconline`)
+- **Hosting**: InfinityFree (`ssconline.free.je`)
+
 

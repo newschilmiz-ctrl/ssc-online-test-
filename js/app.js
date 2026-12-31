@@ -29,7 +29,58 @@ var AppState = {
 // Initialize Application on Page Load
 document.addEventListener('DOMContentLoaded', () => {
   initTestState();
+  loadCandidateAdmissionAutofill();
 });
+
+function loadCandidateAdmissionAutofill() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const roll = urlParams.get('roll');
+  const name = urlParams.get('name');
+  const node = urlParams.get('node');
+
+  const autofill = JSON.parse(localStorage.getItem('ssc_cbt_autofill') || 'null');
+  const activeCand = JSON.parse(localStorage.getItem('ssc_active_candidate') || 'null');
+
+  const candidateRoll = roll || autofill?.roll_no || activeCand?.roll_no;
+  const candidateName = name || autofill?.name || activeCand?.full_name;
+  const candidateNode = node || autofill?.system_node || activeCand?.system_node;
+  const candidatePwd = autofill?.password || activeCand?.password;
+
+  if (candidateRoll) {
+    const elRoll = document.getElementById('cand-roll');
+    const elDispRoll = document.getElementById('cand-display-roll');
+    const elResRoll = document.getElementById('res-cand-roll');
+    if (elRoll) elRoll.value = candidateRoll;
+    if (elDispRoll) elDispRoll.textContent = candidateRoll;
+    if (elResRoll) elResRoll.textContent = candidateRoll;
+  }
+  if (candidatePwd) {
+    const elPwd = document.getElementById('cand-pwd');
+    if (elPwd) elPwd.value = candidatePwd;
+  }
+  if (candidateName) {
+    const elNameInput = document.getElementById('cand-name-input');
+    const elDispName = document.getElementById('cand-display-name');
+    const elResName = document.getElementById('res-cand-name');
+    if (elNameInput) elNameInput.value = candidateName;
+    if (elDispName) elDispName.textContent = candidateName;
+    if (elResName) elResName.textContent = candidateName;
+  }
+  if (candidateNode) {
+    const nodeEls = document.querySelectorAll('.system-node-banner span, .cand-meta div:last-child span');
+    nodeEls.forEach(el => {
+      if (el.textContent.includes('C0') || el.textContent.includes('Lab')) {
+        el.textContent = candidateNode;
+      }
+    });
+  }
+  if (activeCand && activeCand.photo_data) {
+    const photoFrame = document.querySelector('.cand-photo-frame');
+    if (photoFrame) {
+      photoFrame.innerHTML = `<img src="${activeCand.photo_data}" alt="Candidate Photo" style="width:100%; height:100%; object-fit:cover; border-radius:3px;">`;
+    }
+  }
+}
 
 /**
  * Initialize responses state structure for all 100 questions
@@ -746,6 +797,41 @@ function calculateAndRenderResults() {
       secTbody.appendChild(tr);
     });
   }
+
+  // Save result to MySQL API and localStorage for Admin Panel
+  const candRoll = document.getElementById('cand-roll')?.value || document.getElementById('cand-display-roll')?.textContent || '2201048291';
+  const candName = document.getElementById('cand-display-name')?.textContent || 'ANURAG SHARMA';
+  const examCode = 'CGL-2026-T1';
+
+  const resCandName = document.getElementById('res-cand-name');
+  const resCandRoll = document.getElementById('res-cand-roll');
+  if (resCandName) resCandName.textContent = candName;
+  if (resCandRoll) resCandRoll.textContent = candRoll;
+
+  const resultRecord = {
+    roll_no: candRoll,
+    candidate_name: candName,
+    exam_code: examCode,
+    total_score: totalScore.toFixed(2),
+    correct_count: correctCount,
+    wrong_count: wrongCount,
+    unattempted_count: unattemptedCount,
+    accuracy_rate: accuracy,
+    percentile: percentile,
+    submitted_at: new Date().toLocaleString()
+  };
+
+  try {
+    fetch('api/results.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(resultRecord)
+    }).catch(() => {});
+  } catch (e) {}
+
+  const localResults = JSON.parse(localStorage.getItem('ssc_exam_results') || '[]');
+  localResults.unshift(resultRecord);
+  localStorage.setItem('ssc_exam_results', JSON.stringify(localResults));
 
   // Render Solution Cards
   renderSolutionCards();
