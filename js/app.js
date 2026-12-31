@@ -448,6 +448,19 @@ function updateLegendCounts() {
   if (elNotVis) elNotVis.textContent = notVisited;
   if (elMarked) elMarked.textContent = marked;
   if (elAnsMarked) elAnsMarked.textContent = ansMarked;
+
+  // Update overall answered counter in top sub-bar (Eduquity signature)
+  if (getExamData() && getExamData().sections) {
+    let grandAns = 0;
+    getExamData().sections.forEach(s => {
+      s.questions.forEach(q => {
+        const st = AppState.responses[q.id]?.status;
+        if (st === 'answered' || st === 'ans-marked') grandAns++;
+      });
+    });
+    const totalAnsEl = document.getElementById('total-answered-counter');
+    if (totalAnsEl) totalAnsEl.textContent = grandAns;
+  }
 }
 
 /**
@@ -470,12 +483,12 @@ function togglePaletteSide() {
     AppState.paletteSide = 'right';
     main.classList.remove('palette-left');
     main.classList.add('palette-right');
-    if (label) label.textContent = 'Palette: Right (Classic)';
+    if (label) label.textContent = 'Palette: Right';
   } else {
     AppState.paletteSide = 'left';
     main.classList.remove('palette-right');
     main.classList.add('palette-left');
-    if (label) label.textContent = 'Palette: Left (Eduquity)';
+    if (label) label.textContent = 'Palette: Left';
   }
 }
 
@@ -509,12 +522,28 @@ function toggleFullScreen() {
  */
 function openModal(modalId) {
   const el = document.getElementById(modalId);
-  if (el) el.classList.add('active');
+  if (!el) return;
+  if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    const modalInst = bootstrap.Modal.getOrCreateInstance(el);
+    modalInst.show();
+  } else {
+    el.classList.add('show');
+    el.style.display = 'block';
+  }
 }
 
 function closeModal(modalId) {
   const el = document.getElementById(modalId);
-  if (el) el.classList.remove('active');
+  if (!el) return;
+  if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    const modalInst = bootstrap.Modal.getInstance(el);
+    if (modalInst) {
+      modalInst.hide();
+    }
+  } else {
+    el.classList.remove('show');
+    el.style.display = 'none';
+  }
 }
 
 function openInstructionsModal() {
@@ -585,29 +614,28 @@ function openSubmitModal() {
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>Part-${String.fromCharCode(65 + sIdx)}: ${sec.shortName}</td>
+      <td class="text-start fw-semibold">Part-${String.fromCharCode(65 + sIdx)}: ${sec.shortName}</td>
       <td>${sec.questions.length}</td>
-      <td style="color:#16a34a; font-weight:bold;">${ans}</td>
-      <td style="color:#dc2626; font-weight:bold;">${notAns}</td>
+      <td class="text-success fw-bold">${ans}</td>
+      <td class="text-danger fw-bold">${notAns}</td>
       <td style="color:#8b5cf6; font-weight:bold;">${marked}</td>
       <td style="color:#8b5cf6; font-weight:bold;">${ansMarked}</td>
-      <td style="color:#64748b;">${notVis}</td>
+      <td class="text-muted">${notVis}</td>
     `;
     tbody.appendChild(tr);
   });
 
   // Grand total row
   const totalTr = document.createElement('tr');
-  totalTr.style.background = '#f1f5f9';
-  totalTr.style.fontWeight = 'bold';
+  totalTr.className = 'table-secondary fw-bold';
   totalTr.innerHTML = `
-    <td>Total Examination</td>
+    <td class="text-start">Total Examination</td>
     <td>${grandTotal}</td>
-    <td style="color:#16a34a;">${grandAns}</td>
-    <td style="color:#dc2626;">${grandNotAns}</td>
+    <td class="text-success">${grandAns}</td>
+    <td class="text-danger">${grandNotAns}</td>
     <td style="color:#8b5cf6;">${grandMarked}</td>
     <td style="color:#8b5cf6;">${grandAnsMarked}</td>
-    <td style="color:#64748b;">${grandNotVis}</td>
+    <td class="text-muted">${grandNotVis}</td>
   `;
   tbody.appendChild(totalTr);
 
@@ -848,3 +876,50 @@ function restartTest() {
     showScreen('login-screen');
   }
 }
+
+/**
+ * Desktop Resolution & Keyboard Security Restrictions (Eduquity CBT Guidelines)
+ */
+
+function updateScreenWidthDisplay() {
+  const w = window.innerWidth;
+  const el = document.getElementById('current-screen-width');
+  if (el) el.textContent = w;
+}
+
+function dismissDesktopWarning() {
+  const overlay = document.getElementById('desktop-warning-overlay');
+  if (overlay) overlay.classList.add('dismissed');
+}
+
+function showKeyboardWarning() {
+  const toastEl = document.getElementById('keyboard-alert-toast');
+  if (toastEl) {
+    if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3000 });
+      toast.show();
+    } else {
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 3000);
+    }
+  }
+}
+
+// Window resize listener
+window.addEventListener('resize', updateScreenWidthDisplay);
+document.addEventListener('DOMContentLoaded', updateScreenWidthDisplay);
+
+// Physical keyboard lock during exam session
+window.addEventListener('keydown', (e) => {
+  // Allow system fullscreen (F11) or dev tools (F12)
+  if (e.key === 'F11' || e.key === 'F12') return;
+
+  const cbtScreen = document.getElementById('cbt-screen');
+  if (cbtScreen && cbtScreen.classList.contains('active')) {
+    // If not typing in an input field (inputs are only in login), disable keyboard and warn
+    if (!e.target.matches('input, textarea, select')) {
+      e.preventDefault();
+      showKeyboardWarning();
+    }
+  }
+});

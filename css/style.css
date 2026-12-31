@@ -65,8 +65,9 @@ body {
   line-height: 1.45;
   user-select: none;
   -webkit-user-select: none;
-  overflow-x: hidden;
+  min-width: 1024px;
   height: 100vh;
+  overflow: hidden;
 }
 
 /* Layout Containers */
@@ -502,30 +503,31 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px 16px;
-  min-height: 44px;
+  padding: 3px 10px;
+  min-height: 42px;
   flex-shrink: 0;
+  gap: 8px;
 }
 
 .cbt-sections-list {
   display: flex;
-  gap: 4px;
-  overflow-x: auto;
+  gap: 3px;
+  flex-shrink: 0;
 }
 
 .section-tab-btn {
   background: #ffffff;
   border: 1px solid #94a3b8;
   border-bottom: none;
-  padding: 6px 14px;
-  font-size: 12.5px;
+  padding: 5px 10px;
+  font-size: 11.5px;
   font-weight: 600;
   color: #334155;
   border-radius: 4px 4px 0 0;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   white-space: nowrap;
   transition: all 0.15s;
 }
@@ -559,22 +561,24 @@ body {
 .cbt-controls-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .timer-box {
   background: #ffffff;
   border: 2px solid #ef4444;
   color: #dc2626;
-  padding: 4px 12px;
+  padding: 3px 8px;
   border-radius: 4px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .timer-box.timer-warning {
@@ -599,15 +603,16 @@ body {
   background: #ffffff;
   border: 1px solid #94a3b8;
   color: #334155;
-  padding: 4px 8px;
+  padding: 3px 7px;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 4px;
   transition: all 0.15s;
+  white-space: nowrap;
 }
 
 .btn-ctrl:hover {
@@ -1482,3 +1487,154 @@ body {
     background: #ffffff;
   }
 }
+
+/* ==========================================================================
+   DESKTOP EXAMINATION ENVIRONMENT & BOOTSTRAP OVERRIDES
+   ========================================================================== */
+
+.bg-navy {
+  background-color: #143b68 !important;
+}
+
+.text-navy {
+  color: #143b68 !important;
+}
+
+/* Overall Progress Indicator in CBT Sub-Bar */
+.overall-progress-pill {
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+}
+
+.progress-pill-badge {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.progress-pill-badge .dot {
+  width: 7px;
+  height: 7px;
+  background-color: #10b981;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Desktop Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Strict Desktop Warning Overlay */
+.desktop-only-warning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.96);
+  color: #ffffff;
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 1023px) {
+  .desktop-only-warning:not(.dismissed) {
+    display: flex !important;
+  }
+}
+
+.warning-card {
+  background: #143b68;
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+  padding: 32px;
+  max-width: 640px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  animation: modalPop 0.25s ease-out;
+}
+
+.warning-icon-box {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.warning-title {
+  color: #f59e0b;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.warning-sub {
+  color: #93c5fd;
+  font-size: 14px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.warning-desc {
+  color: #cbd5e1;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.resolution-badge-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Bootstrap 5 Modal Tweaks for SSC CBT */
+.modal-content {
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.modal-header.bg-navy {
+  border-bottom: 3px solid #f59e0b;
+}
+
+.modal-body {
+  max-height: calc(85vh - 120px);
+  overflow-y: auto;
+}
+
+/* Toast alert for keyboard disabled */
+#keyboard-alert-toast {
+  background: #1e293b;
+  border-left: 4px solid #f59e0b !important;
+}
+

@@ -4,10 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SSC Examination CBT - Eduquity Assessment Platform</title>
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Official SSC Eduquity CBT Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23133b68%22/><text y=%2260%22 font-size=%2240%22 font-weight=%22bold%22 text-anchor=%22middle%22 x=%2250%22 fill=%22%23ffffff%22>SSC</text></svg>">
 </head>
 <body class="zoom-md">
+
+  <!-- Desktop Environment Warning Overlay (< 1024px) -->
+  <div id="desktop-warning-overlay" class="desktop-only-warning" aria-live="polite">
+    <div class="warning-card">
+      <div class="warning-icon-box">🖥️</div>
+      <h3 class="warning-title">DESKTOP EXAMINATION TERMINAL REQUIRED</h3>
+      <h4 class="warning-sub">कर्मचारी चयन आयोग - केवल डेस्कटॉप प्रणाली समर्थित है</h4>
+      <p class="warning-desc">
+        Staff Selection Commission CBT assessment interface is strictly configured for dedicated <strong>Desktop / Examination PC terminals</strong> (Minimum Resolution: 1024 &times; 768). Mobile viewports or narrow windows are restricted in examination kiosks to maintain question palette layout integrity.
+      </p>
+      <div class="resolution-badge-wrap">
+        <span class="badge bg-secondary">Current Width: <span id="current-screen-width">--</span>px</span>
+        <span class="badge bg-primary">Required Resolution: &ge; 1024px</span>
+      </div>
+      <div>
+        <button type="button" class="btn btn-outline-warning btn-sm" onclick="dismissDesktopWarning()">
+          Proceed in Desktop Viewport Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Disabled Toast (Exam Security Rule) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 10000;">
+    <div id="keyboard-alert-toast" class="toast align-items-center text-white border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <span style="font-size: 22px;">🚫</span>
+          <div>
+            <strong class="text-warning">Physical Keyboard Disabled!</strong><br>
+            <span class="small text-light">Keyboard input is disabled during SSC CBT examination mode. Use mouse cursor only.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
 
   <!-- ======================================================================
        SCREEN 1: LOGIN / CANDIDATE GATEWAY (AUTHENTIC SSC CBT LOGIN)
@@ -224,6 +264,14 @@
         <!-- Injected via JavaScript dynamically -->
       </nav>
 
+      <!-- Eduquity Total Answered Counter -->
+      <div class="overall-progress-pill">
+        <div class="progress-pill-badge">
+          <span class="dot"></span>
+          <span>Answered: <strong id="total-answered-counter" class="text-success">0</strong> / 100</span>
+        </div>
+      </div>
+
       <!-- Utility Controls -->
       <div class="cbt-controls-group">
         <!-- Countdown Timer -->
@@ -243,7 +291,7 @@
         <!-- Palette Placement Switcher (Eduquity Left vs TCS Right) -->
         <button class="btn-ctrl" id="btn-toggle-layout" onclick="togglePaletteSide()" title="Toggle Question Palette Position">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
-          <span id="palette-side-label">Palette: Left (Eduquity)</span>
+          <span id="palette-side-label">Palette: Left</span>
         </button>
 
         <!-- Fullscreen Toggle -->
@@ -378,108 +426,131 @@
 
 
   <!-- ======================================================================
-       MODAL 1: QUESTION PAPER OVERVIEW MODAL
+       BOOTSTRAP MODAL 1: QUESTION PAPER OVERVIEW
        ====================================================================== -->
-  <div class="modal-overlay" id="modal-question-paper">
-    <div class="modal-container" style="max-width: 960px;">
-      <header class="modal-header">
-        <h3>Question Paper View / संपूर्ण प्रश्न पत्र</h3>
-        <button class="modal-close-btn" onclick="closeModal('modal-question-paper')">&times;</button>
-      </header>
-      <div class="modal-body" id="qp-modal-content">
-        <!-- Rendered by JS -->
+  <div class="modal fade" id="modal-question-paper" tabindex="-1" aria-labelledby="qpModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-navy text-white py-2 px-3">
+          <h5 class="modal-title fs-6 fw-bold d-flex align-items-center gap-2" id="qpModalLabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Question Paper View / संपूर्ण प्रश्न पत्र
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal('modal-question-paper')"></button>
+        </div>
+        <div class="modal-body p-3" id="qp-modal-content">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="modal-footer py-2 px-3 bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" onclick="closeModal('modal-question-paper')">Close / बंद करें</button>
+        </div>
       </div>
-      <footer class="modal-footer">
-        <button class="btn-ctrl" onclick="closeModal('modal-question-paper')">Close</button>
-      </footer>
     </div>
   </div>
 
 
   <!-- ======================================================================
-       MODAL 2: INSTRUCTIONS MODAL (DURING EXAM)
+       BOOTSTRAP MODAL 2: INSTRUCTIONS MODAL (DURING EXAM)
        ====================================================================== -->
-  <div class="modal-overlay" id="modal-instructions">
-    <div class="modal-container">
-      <header class="modal-header">
-        <h3>Examination Instructions / परीक्षा अनुदेश</h3>
-        <button class="modal-close-btn" onclick="closeModal('modal-instructions')">&times;</button>
-      </header>
-      <div class="modal-body">
-        <div class="inst-palette-item">
-          <span class="cbt-badge not-visited">1</span>
-          <span><strong>Not Visited:</strong> You have not visited the question yet.</span>
+  <div class="modal fade" id="modal-instructions" tabindex="-1" aria-labelledby="instModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-navy text-white py-2 px-3">
+          <h5 class="modal-title fs-6 fw-bold d-flex align-items-center gap-2" id="instModalLabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Examination Instructions / परीक्षा अनुदेश
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal('modal-instructions')"></button>
         </div>
-        <div class="inst-palette-item">
-          <span class="cbt-badge not-answered">2</span>
-          <span><strong>Not Answered:</strong> You have not answered the question.</span>
+        <div class="modal-body p-3">
+          <div class="p-2 mb-3 bg-light border rounded">
+            <div class="inst-palette-item mb-2">
+              <span class="cbt-badge not-visited">1</span>
+              <span><strong>Not Visited:</strong> You have not visited the question yet. (आपने अभी तक प्रश्न नहीं देखा है।)</span>
+            </div>
+            <div class="inst-palette-item mb-2">
+              <span class="cbt-badge not-answered">2</span>
+              <span><strong>Not Answered:</strong> You have not answered the question. (आपने प्रश्न का उत्तर नहीं दिया है।)</span>
+            </div>
+            <div class="inst-palette-item mb-2">
+              <span class="cbt-badge answered">3</span>
+              <span><strong>Answered:</strong> You have answered the question. (आप प्रश्न का उत्तर दे चुके हैं।)</span>
+            </div>
+            <div class="inst-palette-item mb-2">
+              <span class="cbt-badge marked">4</span>
+              <span><strong>Marked for Review:</strong> Marked for review without answering. (समीक्षा के लिए चिह्नित किया है।)</span>
+            </div>
+            <div class="inst-palette-item mb-2">
+              <span class="cbt-badge ans-marked">5</span>
+              <span><strong>Answered & Marked for Review:</strong> Answered and marked for review (will be evaluated). (मूल्यांकन में गिना जाएगा।)</span>
+            </div>
+          </div>
+          <div class="alert alert-info py-2 px-3 mb-0" style="font-size: 13px;">
+            <ul class="mb-0 ps-3">
+              <li>Click <strong>Save & Next</strong> to save your answer and go to the next question.</li>
+              <li>Click <strong>Mark for Review & Next</strong> to mark the question for review.</li>
+              <li>Click <strong>Clear Response</strong> to erase chosen option.</li>
+              <li>Marking scheme: <strong>+2.00 marks</strong> for correct, <strong>-0.50 marks</strong> negative for wrong response.</li>
+            </ul>
+          </div>
         </div>
-        <div class="inst-palette-item">
-          <span class="cbt-badge answered">3</span>
-          <span><strong>Answered:</strong> You have answered the question.</span>
+        <div class="modal-footer py-2 px-3 bg-light">
+          <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal" onclick="closeModal('modal-instructions')">Back to Examination / परीक्षा जारी रखें</button>
         </div>
-        <div class="inst-palette-item">
-          <span class="cbt-badge marked">4</span>
-          <span><strong>Marked for Review:</strong> Marked for review without answering.</span>
-        </div>
-        <div class="inst-palette-item">
-          <span class="cbt-badge ans-marked">5</span>
-          <span><strong>Answered & Marked for Review:</strong> Answered and marked for review (will be evaluated).</span>
-        </div>
-        <hr style="margin: 14px 0; border: none; border-top: 1px solid #cbd5e1;">
-        <p style="font-size:13px; line-height: 1.6;">
-          • Click <strong>Save & Next</strong> to save your answer and go to the next question.<br>
-          • Click <strong>Mark for Review & Next</strong> to mark the question for review.<br>
-          • Click <strong>Clear Response</strong> to erase chosen option.<br>
-          • Negative marking: -0.50 marks for each incorrect response. Correct: +2.00 marks.
-        </p>
       </div>
-      <footer class="modal-footer">
-        <button class="btn-ctrl" onclick="closeModal('modal-instructions')">Back to Exam</button>
-      </footer>
     </div>
   </div>
 
 
   <!-- ======================================================================
-       MODAL 3: FINAL SUBMIT CONFIRMATION & SUMMARY MODAL
+       BOOTSTRAP MODAL 3: FINAL SUBMIT CONFIRMATION & SUMMARY MODAL
        ====================================================================== -->
-  <div class="modal-overlay" id="modal-submit-exam">
-    <div class="modal-container" style="max-width: 820px;">
-      <header class="modal-header">
-        <h3>Examination Summary / परीक्षा सारांश</h3>
-        <button class="modal-close-btn" onclick="closeModal('modal-submit-exam')">&times;</button>
-      </header>
-      <div class="modal-body">
-        <p style="font-size:13px; color:#334155; margin-bottom:12px;">
-          Please review your attempt summary across all sections before submitting:
-        </p>
+  <div class="modal fade" id="modal-submit-exam" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-navy text-white py-2 px-3">
+          <h5 class="modal-title fs-6 fw-bold d-flex align-items-center gap-2" id="submitModalLabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Examination Summary / परीक्षा सारांश
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal('modal-submit-exam')"></button>
+        </div>
+        <div class="modal-body p-3">
+          <p class="small text-secondary mb-2">
+            Please review your question attempt summary across all sections before final submission:
+          </p>
 
-        <table class="summary-table" id="exam-summary-table">
-          <thead>
-            <tr>
-              <th>Section Name</th>
-              <th>Total Qs</th>
-              <th>Answered</th>
-              <th>Not Answered</th>
-              <th>Marked Review</th>
-              <th>Ans & Marked</th>
-              <th>Not Visited</th>
-            </tr>
-          </thead>
-          <tbody id="exam-summary-tbody">
-            <!-- Injected by JS -->
-          </tbody>
-        </table>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle text-center mb-3" style="font-size: 12.5px;">
+              <thead class="table-dark">
+                <tr>
+                  <th class="text-start">Section Name</th>
+                  <th>Total Qs</th>
+                  <th>Answered</th>
+                  <th>Not Answered</th>
+                  <th>Marked Review</th>
+                  <th>Ans & Marked</th>
+                  <th>Not Visited</th>
+                </tr>
+              </thead>
+              <tbody id="exam-summary-tbody">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
 
-        <div class="warning-callout">
-          <strong>Warning:</strong> Are you sure you want to submit the examination? You will NOT be able to modify any responses once submitted.
+          <div class="alert alert-warning py-2 px-3 mb-0 d-flex align-items-center gap-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-warning flex-shrink-0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="small">
+              <strong>Warning:</strong> Are you sure you want to submit the examination? You will <strong>NOT</strong> be able to modify any responses once submitted.
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer py-2 px-3 bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" onclick="closeModal('modal-submit-exam')">No, Return to Exam</button>
+          <button type="button" class="btn btn-success btn-sm fw-bold px-3" onclick="confirmFinalSubmit()">Yes, Final Submit / जमा करें</button>
         </div>
       </div>
-      <footer class="modal-footer">
-        <button class="btn-ctrl" onclick="closeModal('modal-submit-exam')">No, Return to Exam</button>
-        <button class="btn-submit-exam" onclick="confirmFinalSubmit()">Yes, Final Submit / जमा करें</button>
-      </footer>
     </div>
   </div>
 
@@ -579,6 +650,8 @@
     </div>
   </section>
 
+  <!-- Bootstrap 5.3 Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Load Data and Application Scripts -->
   <script src="js/questions.js"></script>
   <script src="js/app.js"></script>

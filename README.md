@@ -58,6 +58,8 @@ Then visit `http://localhost:8080` in your web browser.
 ---
 
 ## 🛠 Tech Stack
-- Pure Semantic **HTML5**
-- Responsive Vanilla **CSS3** (Tailored Eduquity design tokens, no external framework dependencies)
-- Vanilla **JavaScript (ES6+)** (State machine, timer, evaluation engine)
+- **Bootstrap 5.3**: Grid layout, responsive modal dialogs, tables, badges, toasts, and UI components.
+- **Official Eduquity CBT CSS3**: Tailored examination tokens, polygon badges, split-pane viewports, and custom desktop scrollbars.
+- **Vanilla JavaScript (ES6+)**: Robust exam state machine, 60-minute synchronized countdown timer, keyboard security lock, bilingual translation switch, and automatic scoring engine.
+- **Strict Desktop Architecture**: Enforced 1024x768+ resolution environment with resolution warning overlay and mouse-only kiosk restrictions.
+
