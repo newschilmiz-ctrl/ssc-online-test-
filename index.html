@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC Examination CBT - Eduquity Assessment Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23133b68%22/><text y=%2260%22 font-size=%2240%22 font-weight=%22bold%22 text-anchor=%22middle%22 x=%2250%22 fill=%22%23ffffff%22>SSC</text></svg>">
+</head>
+<body class="zoom-md">
+
+  <!-- ======================================================================
+       SCREEN 1: LOGIN / CANDIDATE GATEWAY (AUTHENTIC SSC CBT LOGIN)
+       ====================================================================== -->
+  <section id="login-screen" class="screen-container login-screen active">
+    <div class="login-card-wrapper">
+      <header class="login-header-banner">
+        <div class="ssc-brand">
+          <div class="ssc-emblem-img">
+            <!-- SSC Lion Capital Official Style Emblem SVG -->
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="48" fill="#143b68" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M50 15 L58 35 L80 38 L63 52 L68 74 L50 62 L32 74 L37 52 L20 38 L42 35 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="14" fill="#ffffff"/>
+              <circle cx="50" cy="50" r="6" fill="#143b68"/>
+              <text x="50" y="88" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">SSC · CBT</text>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>कर्मचारी चयन आयोग | STAFF SELECTION COMMISSION</h1>
+            <h2>Government of India · Computer Based Examination (CBT)</h2>
+          </div>
+        </div>
+        <div class="brand-badge">Eduquity Engine v4.2</div>
+      </header>
+
+      <div class="login-body">
+        <!-- Left: Important Exam Guidelines -->
+        <div class="login-info-box">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            System & Examination Instructions
+          </h3>
+          <ul>
+            <li>Ensure that your Roll Number and Photograph match the details displayed on the screen.</li>
+            <li>Use the physical mouse to navigate through the question paper. Do NOT use the keyboard during the examination as it may lock your test session.</li>
+            <li>Default language is set to English. You can change your preferred language at any time during the test.</li>
+            <li>Your test session will automatically submit once the 60-minute countdown timer reaches 00:00:00.</li>
+            <li>Mock credentials have been pre-filled below for instant examination practice.</li>
+          </ul>
+
+          <div style="margin-top: 18px; padding: 12px; background: #e0f2fe; border-radius: 4px; border-left: 4px solid #0284c7; font-size: 12px;">
+            <strong>Exam:</strong> Combined Graduate Level Examination - 2026 (Tier-I)<br>
+            <strong>Duration:</strong> 60 Minutes | <strong>Total Questions:</strong> 100 | <strong>Total Marks:</strong> 200
+          </div>
+        </div>
+
+        <!-- Right: Candidate Login Form -->
+        <div class="login-form-box">
+          <div class="system-node-banner">
+            <span><strong>System Name:</strong> C024 (Lab-02)</span>
+            <span><strong>Status:</strong> <span style="color:#16a34a; font-weight:700;">Ready</span></span>
+          </div>
+
+          <form id="cbt-login-form" onsubmit="event.preventDefault(); goToInstructions();">
+            <div class="form-group">
+              <label for="cand-roll">Roll Number / Registration No.</label>
+              <input type="text" id="cand-roll" class="form-input" value="2201048291" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="cand-pwd">Password (Date of Birth DDMMYYYY)</label>
+              <input type="password" id="cand-pwd" class="form-input" value="15082002" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="cand-post">Applied Post / Examination</label>
+              <select id="cand-post" class="form-input">
+                <option selected>SSC Combined Graduate Level Exam (Tier-I)</option>
+                <option>SSC Combined Higher Secondary Level (CHSL)</option>
+                <option>SSC Multi-Tasking Staff (MTS)</option>
+                <option>SSC CPO Central Police Organization</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-signin">Sign In / प्रवेश करें</button>
+          </form>
+
+          <div class="demo-credentials-hint">
+            💡 <strong>Official CBT Simulation:</strong> Click "Sign In" to proceed to Instructions.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       SCREEN 2: GENERAL INSTRUCTIONS (OFFICIAL 10-POINT GUIDELINES)
+       ====================================================================== -->
+  <section id="instructions-screen" class="screen-container instructions-screen">
+    <header class="instructions-header">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:16px; font-weight:700;">General Instructions / सामान्य अनुदेश</span>
+      </div>
+      <div style="font-size:12.5px; color:#cbd5e1;">
+        Staff Selection Commission · Computer Based Test
+      </div>
+    </header>
+
+    <div class="instructions-content-wrap">
+      <div class="inst-title">Please read the instructions carefully / कृपया निर्देशों को ध्यान से पढ़ें</div>
+
+      <p style="margin-bottom: 12px; font-size:13.5px;">
+        1. The clock will be set at the server. The countdown timer in the top right corner of screen will display the remaining time available for you to complete the examination. When the timer reaches zero, the examination will end by itself. You will not be required to end or submit your examination.
+      </p>
+
+      <p style="margin-bottom: 14px; font-size:13.5px;">
+        2. The Question Palette displayed on the screen will show the status of each question using one of the following symbols:
+      </p>
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:16px; margin-bottom:18px;">
+        <div class="inst-palette-item">
+          <span class="cbt-badge not-visited">1</span>
+          <span><strong>You have not visited the question yet.</strong> (आपने अभी तक प्रश्न नहीं देखा है।)</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge not-answered">2</span>
+          <span><strong>You have not answered the question.</strong> (आपने प्रश्न का उत्तर नहीं दिया है।)</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge answered">3</span>
+          <span><strong>You have answered the question.</strong> (आप प्रश्न का उत्तर दे चुके हैं।)</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge marked">4</span>
+          <span><strong>You have NOT answered the question, but have marked the question for review.</strong> (आपने प्रश्न का उत्तर नहीं दिया है पर समीक्षा के लिए चिह्नित किया है।)</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge ans-marked">5</span>
+          <span><strong>The question(s) "Answered and Marked for Review" will be considered for evaluation.</strong> (उत्तर दिया और समीक्षा के लिए चिह्नित प्रश्न मूल्यांकन में गिना जाएगा।)</span>
+        </div>
+      </div>
+
+      <p style="margin-bottom: 12px; font-size:13.5px;">
+        3. <strong>Navigating to a Question:</strong> To select a question to answer, you can either click on the question number in the Question Palette at the left/right of your screen or click on <strong>Save & Next</strong> to save the answer and move sequentially.
+      </p>
+
+      <p style="margin-bottom: 12px; font-size:13.5px;">
+        4. <strong>Answering a Question:</strong> To select your answer, click on the button of one of the options. To deselect your chosen answer, click on the <strong>Clear Response</strong> button.
+      </p>
+
+      <p style="margin-bottom: 12px; font-size:13.5px;">
+        5. <strong>Marking Scheme:</strong> For each correct answer: <strong>+2.00 marks</strong>. For each wrong answer: negative marking of <strong>-0.50 marks</strong>.
+      </p>
+    </div>
+
+    <footer class="instructions-footer">
+      <div class="lang-select-group">
+        <label for="default-lang"><strong>Choose your default language:</strong></label>
+        <select id="default-lang" class="form-input" style="width: auto; padding: 4px 10px;">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+
+      <div class="declaration-box">
+        <input type="checkbox" id="agree-declaration" onchange="toggleDeclaration(this)">
+        <label for="agree-declaration">
+          I have read and understood all the instructions. All computer hardware allotted to me are in proper working condition. I agree that in case of any unauthorized activity, my candidature will be cancelled.
+        </label>
+      </div>
+
+      <button id="btn-begin-test" class="btn-proceed" disabled onclick="startCbtTest()">
+        I am ready to begin / परीक्षा शुरू करें
+      </button>
+    </footer>
+  </section>
+
+
+  <!-- ======================================================================
+       SCREEN 3: MAIN CBT EXAMINATION PORTAL (LATEST EDUQUITY INTERFACE)
+       ====================================================================== -->
+  <section id="cbt-screen" class="screen-container cbt-app">
+    <!-- Top Brand & Candidate Header -->
+    <header class="cbt-top-header">
+      <div class="cbt-logo-section">
+        <div class="cbt-ssc-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#143b68" stroke="#f59e0b" stroke-width="3"/>
+            <path d="M50 15 L58 35 L80 38 L63 52 L68 74 L50 62 L32 74 L37 52 L20 38 L42 35 Z" fill="#f59e0b"/>
+            <circle cx="50" cy="50" r="14" fill="#ffffff"/>
+            <text x="50" y="86" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">SSC</text>
+          </svg>
+        </div>
+        <div class="cbt-header-titles">
+          <h2>STAFF SELECTION COMMISSION</h2>
+          <p id="exam-title-text">COMBINED GRADUATE LEVEL EXAMINATION, 2026 (TIER-I)</p>
+        </div>
+      </div>
+
+      <!-- Candidate Profile Info -->
+      <div class="cbt-candidate-info">
+        <div class="cand-photo-frame">
+          <!-- Passport style avatar -->
+          <svg viewBox="0 0 100 120" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="120" fill="#cbd5e1"/>
+            <circle cx="50" cy="45" r="26" fill="#475569"/>
+            <path d="M12 120 C12 85 30 75 50 75 C70 75 88 85 88 120 Z" fill="#475569"/>
+          </svg>
+        </div>
+        <div class="cand-meta">
+          <div>Candidate Name: <span class="cand-name" id="cand-display-name">ANURAG SHARMA</span></div>
+          <div>Roll No: <span class="cand-roll" id="cand-display-roll">2201048291</span></div>
+          <div>System Name: <span style="color:#93c5fd; font-weight:600;">C024 (Lab-02)</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sub-Bar: Section Navigation & Utility Toolbar -->
+    <div class="cbt-sub-bar">
+      <!-- Section Tabs -->
+      <nav class="cbt-sections-list" id="section-tabs-container">
+        <!-- Injected via JavaScript dynamically -->
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="cbt-controls-group">
+        <!-- Countdown Timer -->
+        <div class="timer-box" id="timer-display">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">Time Left :</span>
+          <span id="timer-clock">59:59</span>
+        </div>
+
+        <!-- Zoom Font Controls -->
+        <div class="zoom-buttons" title="Change Font Size">
+          <button class="zoom-btn" onclick="setFontZoom('sm')">A-</button>
+          <button class="zoom-btn active" onclick="setFontZoom('md')">A</button>
+          <button class="zoom-btn" onclick="setFontZoom('lg')">A+</button>
+        </div>
+
+        <!-- Palette Placement Switcher (Eduquity Left vs TCS Right) -->
+        <button class="btn-ctrl" id="btn-toggle-layout" onclick="togglePaletteSide()" title="Toggle Question Palette Position">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span id="palette-side-label">Palette: Left (Eduquity)</span>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button class="btn-ctrl" onclick="toggleFullScreen()" title="Full Screen View (F11)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Fullscreen</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area: Question Palette + Question View -->
+    <main class="cbt-main-content palette-left" id="main-content-area">
+      <!-- 1. Question Palette Panel -->
+      <aside class="cbt-palette-panel">
+        <div class="palette-header-bar">
+          <span>Question Palette</span>
+          <span id="palette-section-badge" style="font-size:11px; color:#475569; font-weight:600;">Part-A</span>
+        </div>
+
+        <!-- Official Status Color Legend Grid -->
+        <div class="palette-legend-grid">
+          <div class="legend-badge-item">
+            <span class="cbt-badge answered" id="legend-answered-badge">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="legend-badge-item">
+            <span class="cbt-badge not-answered" id="legend-not-answered-badge">1</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="legend-badge-item">
+            <span class="cbt-badge not-visited" id="legend-not-visited-badge">24</span>
+            <span>Not Visited</span>
+          </div>
+          <div class="legend-badge-item">
+            <span class="cbt-badge marked" id="legend-marked-badge">0</span>
+            <span>Marked for Review</span>
+          </div>
+          <div class="legend-badge-item" style="grid-column: span 2;">
+            <span class="cbt-badge ans-marked" id="legend-ans-marked-badge">0</span>
+            <span>Ans & Marked for Review (Evaluated)</span>
+          </div>
+        </div>
+
+        <!-- Section Switcher Info -->
+        <div class="palette-section-info">
+          <span id="current-section-title-palette">General Intelligence & Reasoning</span>
+          <span id="section-q-count">25 Questions</span>
+        </div>
+
+        <!-- Question Number Buttons Grid -->
+        <div class="palette-numbers-wrap">
+          <div class="palette-grid" id="question-numbers-grid">
+            <!-- Buttons 1 to 25 injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Bottom Palette Action Buttons -->
+        <div class="palette-actions-footer">
+          <div class="palette-actions-row">
+            <button class="btn-palette-act" onclick="openQuestionPaperModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Question Paper
+            </button>
+            <button class="btn-palette-act" onclick="openInstructionsModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Instructions
+            </button>
+          </div>
+          <button class="btn-submit-exam" onclick="openSubmitModal()">
+            Submit Test / परीक्षा जमा करें
+          </button>
+        </div>
+      </aside>
+
+      <!-- 2. Question Viewport Panel -->
+      <section class="cbt-question-panel">
+        <!-- Question Top Bar -->
+        <div class="question-top-bar">
+          <div class="q-badge-info">
+            <span class="q-number-title" id="q-title-label">Question No. 1</span>
+            <div class="q-marks-tag">
+              Marks: <span class="pos">+2.00</span> | <span class="neg">-0.50</span>
+            </div>
+            <span style="font-size:12px; color:#64748b; font-weight:600;" id="q-section-subname">Part-A: Reasoning</span>
+          </div>
+
+          <div class="q-lang-selector">
+            <label for="q-lang-dropdown">View In:</label>
+            <select id="q-lang-dropdown" onchange="changeQuestionLanguage(this.value)">
+              <option value="en" selected>English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Scrollable Question & Options Body -->
+        <div class="question-viewport">
+          <div class="question-text-box" id="question-text-content">
+            <!-- Question prompt loaded here -->
+          </div>
+
+          <div class="options-list" id="options-container">
+            <!-- Options list loaded here -->
+          </div>
+        </div>
+
+        <!-- Bottom Action Toolbar -->
+        <div class="question-actions-toolbar">
+          <div class="action-group-left">
+            <button class="btn-cbt-act btn-mark-review" onclick="handleMarkForReview()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              Mark for Review & Next
+            </button>
+            <button class="btn-cbt-act btn-clear-resp" onclick="handleClearResponse()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Clear Response
+            </button>
+          </div>
+
+          <div class="action-group-right">
+            <button class="btn-cbt-act btn-nav-prev" onclick="handlePreviousQuestion()">
+              &laquo; Previous
+            </button>
+            <button class="btn-cbt-act btn-save-next" onclick="handleSaveAndNext()">
+              Save & Next &raquo;
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+
+  <!-- ======================================================================
+       MODAL 1: QUESTION PAPER OVERVIEW MODAL
+       ====================================================================== -->
+  <div class="modal-overlay" id="modal-question-paper">
+    <div class="modal-container" style="max-width: 960px;">
+      <header class="modal-header">
+        <h3>Question Paper View / संपूर्ण प्रश्न पत्र</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-question-paper')">&times;</button>
+      </header>
+      <div class="modal-body" id="qp-modal-content">
+        <!-- Rendered by JS -->
+      </div>
+      <footer class="modal-footer">
+        <button class="btn-ctrl" onclick="closeModal('modal-question-paper')">Close</button>
+      </footer>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL 2: INSTRUCTIONS MODAL (DURING EXAM)
+       ====================================================================== -->
+  <div class="modal-overlay" id="modal-instructions">
+    <div class="modal-container">
+      <header class="modal-header">
+        <h3>Examination Instructions / परीक्षा अनुदेश</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-instructions')">&times;</button>
+      </header>
+      <div class="modal-body">
+        <div class="inst-palette-item">
+          <span class="cbt-badge not-visited">1</span>
+          <span><strong>Not Visited:</strong> You have not visited the question yet.</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge not-answered">2</span>
+          <span><strong>Not Answered:</strong> You have not answered the question.</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge answered">3</span>
+          <span><strong>Answered:</strong> You have answered the question.</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge marked">4</span>
+          <span><strong>Marked for Review:</strong> Marked for review without answering.</span>
+        </div>
+        <div class="inst-palette-item">
+          <span class="cbt-badge ans-marked">5</span>
+          <span><strong>Answered & Marked for Review:</strong> Answered and marked for review (will be evaluated).</span>
+        </div>
+        <hr style="margin: 14px 0; border: none; border-top: 1px solid #cbd5e1;">
+        <p style="font-size:13px; line-height: 1.6;">
+          • Click <strong>Save & Next</strong> to save your answer and go to the next question.<br>
+          • Click <strong>Mark for Review & Next</strong> to mark the question for review.<br>
+          • Click <strong>Clear Response</strong> to erase chosen option.<br>
+          • Negative marking: -0.50 marks for each incorrect response. Correct: +2.00 marks.
+        </p>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn-ctrl" onclick="closeModal('modal-instructions')">Back to Exam</button>
+      </footer>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL 3: FINAL SUBMIT CONFIRMATION & SUMMARY MODAL
+       ====================================================================== -->
+  <div class="modal-overlay" id="modal-submit-exam">
+    <div class="modal-container" style="max-width: 820px;">
+      <header class="modal-header">
+        <h3>Examination Summary / परीक्षा सारांश</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-submit-exam')">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#334155; margin-bottom:12px;">
+          Please review your attempt summary across all sections before submitting:
+        </p>
+
+        <table class="summary-table" id="exam-summary-table">
+          <thead>
+            <tr>
+              <th>Section Name</th>
+              <th>Total Qs</th>
+              <th>Answered</th>
+              <th>Not Answered</th>
+              <th>Marked Review</th>
+              <th>Ans & Marked</th>
+              <th>Not Visited</th>
+            </tr>
+          </thead>
+          <tbody id="exam-summary-tbody">
+            <!-- Injected by JS -->
+          </tbody>
+        </table>
+
+        <div class="warning-callout">
+          <strong>Warning:</strong> Are you sure you want to submit the examination? You will NOT be able to modify any responses once submitted.
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn-ctrl" onclick="closeModal('modal-submit-exam')">No, Return to Exam</button>
+        <button class="btn-submit-exam" onclick="confirmFinalSubmit()">Yes, Final Submit / जमा करें</button>
+      </footer>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       SCREEN 4: SCORECARD & CANDIDATE RESPONSE SHEET (GRIEVANCE SYSTEM)
+       ====================================================================== -->
+  <section id="results-screen" class="screen-container results-screen">
+    <header class="results-header-banner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:17px; font-weight:700;">STAFF SELECTION COMMISSION - CANDIDATE RESPONSE & SCORECARD</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-ctrl" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Scorecard
+        </button>
+        <button class="btn-ctrl active-ctrl" onclick="restartTest()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Re-Attempt Test
+        </button>
+      </div>
+    </header>
+
+    <div class="results-content-wrap">
+      <!-- Candidate & Scorecard Card -->
+      <div class="candidate-scorecard-card">
+        <div class="scorecard-title-row">
+          <div>
+            <h2 style="font-size:18px; color:#1e3a8a;">Official Performance Summary</h2>
+            <p style="font-size:12.5px; color:#64748b;">Combined Graduate Level Examination 2026 · Tier-I (Eduquity CBT)</p>
+          </div>
+          <div style="text-align:right; font-size:12px; color:#334155;">
+            <div><strong>Candidate:</strong> ANURAG SHARMA</div>
+            <div><strong>Roll No:</strong> 2201048291</div>
+          </div>
+        </div>
+
+        <div class="score-stats-grid">
+          <div class="stat-box highlight">
+            <div class="stat-label">Total Score</div>
+            <div class="stat-val" id="res-total-score">0 / 200</div>
+          </div>
+          <div class="stat-box success">
+            <div class="stat-label">Correct Answers</div>
+            <div class="stat-val" id="res-correct-count">0</div>
+          </div>
+          <div class="stat-box danger">
+            <div class="stat-label">Incorrect Answers</div>
+            <div class="stat-val" id="res-wrong-count">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Unattempted</div>
+            <div class="stat-val" id="res-unattempted-count">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div class="stat-val" id="res-accuracy-rate">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Estimated Percentile</div>
+            <div class="stat-val" id="res-percentile-rank">--</div>
+          </div>
+        </div>
+
+        <!-- Sectional Performance Table -->
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Section Name</th>
+              <th>Total Qs</th>
+              <th>Attempted</th>
+              <th>Correct (+2)</th>
+              <th>Wrong (-0.5)</th>
+              <th>Section Marks</th>
+            </tr>
+          </thead>
+          <tbody id="res-sectional-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Candidate Response Sheet & Solutions Viewer -->
+      <div class="solution-filter-bar">
+        <span style="font-size:13px; font-weight:700; color:#1e293b;">Question Filter:</span>
+        <button class="btn-filter active" onclick="filterSolutions('all')">All Questions (100)</button>
+        <button class="btn-filter" onclick="filterSolutions('correct')">Correct Only</button>
+        <button class="btn-filter" onclick="filterSolutions('wrong')">Incorrect Only</button>
+        <button class="btn-filter" onclick="filterSolutions('unattempted')">Unattempted Only</button>
+        <button class="btn-filter" onclick="filterSolutions('marked')">Marked For Review</button>
+      </div>
+
+      <div id="solutions-list-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Load Data and Application Scripts -->
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
